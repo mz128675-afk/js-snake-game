@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snake Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>🐍 Snake Game</h1>
+    <p class="subtitle">Eat the apples, grow longer, and do not hit the walls or yourself.</p>
+
+    <section class="scoreboard" aria-label="Scoreboard">
+      <div><span>Score</span><strong id="score">0</strong></div>
+      <div><span>Best</span><strong id="best">0</strong></div>
+      <div><span>Length</span><strong id="length">3</strong></div>
+    </section>
+
+    <div class="board-wrap">
+      <canvas id="board" width="400" height="400" aria-label="Snake game board"></canvas>
+      <div id="overlay" class="overlay">
+        <p id="overlayText">Press Start or an arrow key to play</p>
+      </div>
+    </div>
+
+    <p id="status" class="status" aria-live="polite">Ready when you are.</p>
+
+    <div class="controls">
+      <button id="startBtn" type="button">▶ Start</button>
+      <button id="pauseBtn" type="button" disabled>⏸ Pause</button>
+      <button id="restartBtn" type="button">↻ Restart</button>
+      <label class="speed">Speed
+        <select id="speed">
+          <option value="180">Slow</option>
+          <option value="130" selected>Normal</option>
+          <option value="90">Fast</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="dpad" aria-label="Direction controls">
+      <span></span><button type="button" data-dir="up" aria-label="Move up">▲</button><span></span>
+      <button type="button" data-dir="left" aria-label="Move left">◀</button>
+      <button type="button" data-dir="down" aria-label="Move down">▼</button>
+      <button type="button" data-dir="right" aria-label="Move right">▶</button>
+    </div>
+
+    <p class="help">Keys: Arrow keys or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to move · <kbd>Space</kbd> to pause · swipe on the board on touch screens</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
